@@ -101,10 +101,15 @@ trigger a redeployment so they take effect.
 
 ## Step 5 — Reaching the admin
 
-The admin is intentionally unlinked from the public site. To access it:
+Every public page carries a small **Connexion** link in its footer (**Sign in** in
+English). The password, and the limit of 10 sign-in attempts per 15 minutes (enforced by
+the admin worker when `STUDIO_ADMIN_URL` is set), are what protect the admin — not the
+address being secret. To access it:
 
-1. Navigate to `https://your-domain.vercel.app/admin` (or `http://localhost:4321/admin`
-   in development — the login works the same locally as in production).
+1. Click **Connexion** in the footer, or navigate to `https://your-domain.vercel.app/admin`
+   (or `http://localhost:4321/admin` in development — the login works the same locally as
+   in production). Once you are signed in the footer link reads **Administration** and the
+   ☰ menu gains an **Administration** entry too.
 2. You are redirected to `/admin/login`, a styled password screen.
 3. Enter the value you set as `ADMIN_PASSWORD` and click **Sign in**. A wrong password
    shows "That password didn't match." without leaving the page. If `ADMIN_PASSWORD` or

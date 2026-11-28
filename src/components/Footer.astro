@@ -1,13 +1,15 @@
 ---
 import Text from './Text.astro';
 const year = new Date().getFullYear();
+// The login screen keeps this footer but is already past the door.
+const door = !Astro.url.pathname.startsWith('/admin');
 ---
 
 <footer class="site-footer">
   <div class="wrap">
     <p class="sig">mytinylab</p>
     <p class="note"><Text fr="Photographie · Art · Projets · Science" en="Photography · Art · Projects · Science" /></p>
-    <p class="meta">© {year} · <Text fr="Créé avec Astro" en="Built with Astro" /></p>
+    <p class="meta">© {year} · <Text fr="Créé avec Astro" en="Built with Astro" />{door && <> · <a href="/admin" class="admin-door" data-i18n-fr="Connexion" data-i18n-en="Sign in">Connexion</a></>}</p>
   </div>
 </footer>
 
@@ -16,6 +18,11 @@ const year = new Date().getFullYear();
     margin-top: clamp(4rem, 12vw, 9rem);
     border-top: 1px solid var(--line);
     padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  /* Signed in, the floating admin controls (visitor toggle, page editor) sit over the
+     bottom edge of small screens: lift the last line clear of them. */
+  :global(body:has(.visitor-return:not([hidden]))) .site-footer {
+    padding-bottom: calc(clamp(2rem, 5vw, 3.5rem) + 3rem);
   }
   .wrap { display: grid; gap: 0.35rem; }
   .sig { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
@@ -27,4 +34,27 @@ const year = new Date().getFullYear();
     color: var(--muted);
     margin: 0.5rem 0 0;
   }
+  /* Quiet text, touch-sized target: the padding enlarges the tap area and the
+     negative margin gives the space back so the line keeps its rhythm. */
+  .admin-door {
+    display: inline-block;
+    padding: 1rem 0.5rem;
+    margin: -1rem -0.5rem;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.3em;
+  }
+  .admin-door:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .admin-door:focus-visible { color: var(--ink); outline: 2px solid var(--accent); outline-offset: -0.4rem; }
 </style>
+
+<script>
+  import { adminSession } from '../lib/admin-session';
+  import { visitorView } from '../lib/visitor-view';
+  const door = document.querySelector<HTMLAnchorElement>('.admin-door');
+  if (door) adminSession().then(authenticated => {
+    // The visitor preview keeps the door exactly as a signed-out visitor sees it.
+    if (!authenticated || visitorView()) return;
+    door.dataset.i18nFr = door.dataset.i18nEn = door.textContent = 'Administration';
+  });
+</script>

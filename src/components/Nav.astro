@@ -101,14 +101,15 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;summary?.focus();}});
   document.addEventListener('click',event=>{if(menu?.open&&event.target instanceof Node&&!menu.contains(event.target))menu.open=false;});
   menu?.querySelectorAll('a').forEach(anchor=>anchor.addEventListener('click',()=>{menu.open=false;}));
+  import { adminSession } from '../lib/admin-session';
   import { visitorView } from '../lib/visitor-view';
   const preview = visitorView();
   const back = document.querySelector<HTMLAnchorElement>('.visitor-return');
   const link = document.querySelector<HTMLAnchorElement>('.admin-link');
-  fetch('/api/auth/session', {cache:'no-store'}).then(r=>r.json()).then(data=>{
-    if(link) link.hidden=data.authenticated!==true || preview;
+  adminSession().then(authenticated=>{
+    if(link) link.hidden=!authenticated || preview;
     if(back) {
-      back.hidden=data.authenticated!==true;
+      back.hidden=!authenticated;
       back.textContent=preview ? 'Retour à l’administration ↗' : 'Voir comme visiteur ↗';
       if(!preview) {
         const target=new URL(location.href);

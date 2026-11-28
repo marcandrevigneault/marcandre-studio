@@ -126,8 +126,10 @@ domain in `astro.config.mjs` (`site:`).
 
 ## Admin
 
-`/admin` is the private gallery builder — password-protected and unlinked from the public
-site. It lets you create, edit, preview, and publish photo galleries through a browser UI.
+`/admin` is the private gallery builder — password-protected, and reached from the small
+**Connexion** link in the footer of every public page (it reads **Administration** once
+you are signed in). It lets you create, edit, preview, and publish photo galleries through
+a browser UI.
 For one-time setup instructions (GitHub, Vercel, Cloudinary, env vars), see
 [docs/admin-setup.md](docs/admin-setup.md).
 
@@ -149,7 +151,8 @@ Install browser engines once: `npx playwright install chromium webkit`.
 The suite starts the local Astro server automatically. It covers a compact
 header, touch-sized menu control, open/close/navigation, keyboard and Escape,
 outside dismissal, French/English labels, narrow/landscape layouts, disabled
-sections, anonymous admin visibility, and a JavaScript-disabled fallback.
+sections, anonymous admin visibility, the footer door to the admin (signed out,
+signed in, visitor preview, both languages), and a JavaScript-disabled fallback.
 Phone profiles emulate viewport, touch and browser behavior; they are not tests
 on physical iOS/Android devices. GitHub Actions runs the same checks for main
 and pull requests, retaining screenshots/traces and the HTML report.
